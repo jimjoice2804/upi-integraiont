@@ -38,6 +38,7 @@ export const calculateCartTotals = (items: CartItem[]): Cart => {
  * Add item to cart or update quantity if already exists
  */
 export const addToCart = (items: CartItem[], product: Product, quantity: number = 1): CartItem[] => {
+    // console.log(items, product, quantity)
     const existingItemIndex = items.findIndex(item => item.product.id === product.id);
 
     if (existingItemIndex > -1) {

@@ -1,5 +1,4 @@
 import Link from "next/link";
-import Image from "next/image";
 import { Product } from "@/lib/types/product";
 import { formatCurrency, calculateDiscount } from "@/lib/utils/currency";
 
@@ -15,15 +14,13 @@ export default function ProductCard({ product }: ProductCardProps) {
   return (
     <Link href={`/products/${product.id}`}>
       <div className="group relative overflow-hidden rounded-lg border bg-white transition-all hover:shadow-lg">
-        {/* Product Image */}
-        <div className="relative aspect-square overflow-hidden bg-gray-100">
-          <Image
-            src={product.image}
-            alt={product.name}
-            fill
-            className="object-cover transition-transform group-hover:scale-105"
-            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-          />
+        {/* Product Color Placeholder */}
+        <div className="relative aspect-square overflow-hidden bg-sky-200">
+          <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-sky-200 to-sky-300">
+            <span className="text-4xl font-bold text-sky-600 opacity-20">
+              {product.name.charAt(0)}
+            </span>
+          </div>
 
           {/* Discount Badge */}
           {discount > 0 && (

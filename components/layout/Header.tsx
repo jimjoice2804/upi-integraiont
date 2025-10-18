@@ -3,18 +3,23 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, useEffect } from "react";
+import { useCart } from "@/hooks/useCart";
 
-interface HeaderProps {
-  cartItemCount?: number;
-}
-
-export default function Header({ cartItemCount = 0 }: HeaderProps) {
+export default function Header() {
   const pathname = usePathname();
   const [mounted, setMounted] = useState(false);
+  const { items } = useCart();
+
+  const cartItemCount = items.reduce((total, item) => total + item.quantity, 0);
 
   useEffect(() => {
     setMounted(true);
   }, []);
+
+  useEffect(() => {
+    console.log("Header - Cart items:", items);
+    console.log("Header - Cart count:", cartItemCount);
+  }, [items, cartItemCount]);
 
   const isActive = (path: string) => pathname === path;
 

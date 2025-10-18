@@ -1,27 +1,21 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import { Product } from "@/lib/types/product";
 import { formatCurrency, calculateDiscount } from "@/lib/utils/currency";
+import { useCart } from "@/hooks/useCart";
 
 interface ProductDetailsProps {
   product: Product;
-  onAddToCart?: (quantity: number) => void;
 }
 
-export default function ProductDetails({
-  product,
-  onAddToCart,
-}: ProductDetailsProps) {
+export default function ProductDetails({ product }: ProductDetailsProps) {
   const [quantity, setQuantity] = useState(1);
-  const [selectedImage, setSelectedImage] = useState(product.image);
+  const { addToCart } = useCart();
 
   const discount = product.originalPrice
     ? calculateDiscount(product.originalPrice, product.price)
     : 0;
-
-  const images = product.images || [product.image];
 
   const handleQuantityChange = (delta: number) => {
     const newQuantity = quantity + delta;
@@ -31,56 +25,31 @@ export default function ProductDetails({
   };
 
   const handleAddToCart = () => {
-    if (onAddToCart) {
-      onAddToCart(quantity);
+    const result = addToCart(product, quantity);
+    if (result.success) {
+      alert(`Added ${quantity} ${product.name} to cart!`);
+    } else {
+      alert(result.error || "Failed to add to cart");
     }
   };
 
   return (
     <div className="grid gap-8 md:grid-cols-2">
-      {/* Image Gallery */}
+      {/* Color Placeholder */}
       <div>
-        {/* Main Image */}
-        <div className="relative aspect-square overflow-hidden rounded-lg border bg-gray-100">
-          <Image
-            src={selectedImage}
-            alt={product.name}
-            fill
-            className="object-cover"
-            priority
-            sizes="(max-width: 768px) 100vw, 50vw"
-          />
+        {/* Main Display */}
+        <div className="relative aspect-square overflow-hidden rounded-lg border bg-sky-200">
+          <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-sky-200 to-sky-300">
+            <span className="text-6xl font-bold text-sky-600 opacity-20">
+              {product.name.charAt(0)}
+            </span>
+          </div>
           {discount > 0 && (
             <div className="absolute left-4 top-4 rounded-full bg-red-500 px-3 py-1 text-sm font-bold text-white">
               {discount}% OFF
             </div>
           )}
         </div>
-
-        {/* Thumbnail Images */}
-        {images.length > 1 && (
-          <div className="mt-4 grid grid-cols-4 gap-4">
-            {images.map((img, index) => (
-              <button
-                key={index}
-                onClick={() => setSelectedImage(img)}
-                className={`relative aspect-square overflow-hidden rounded-lg border-2 transition-all ${
-                  selectedImage === img
-                    ? "border-blue-600"
-                    : "border-gray-200 hover:border-gray-300"
-                }`}
-              >
-                <Image
-                  src={img}
-                  alt={`${product.name} - Image ${index + 1}`}
-                  fill
-                  className="object-cover"
-                  sizes="100px"
-                />
-              </button>
-            ))}
-          </div>
-        )}
       </div>
 
       {/* Product Info */}
